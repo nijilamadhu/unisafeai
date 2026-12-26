@@ -7,7 +7,7 @@ from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.api.v1.endpoints import comparisons, ingredients, products, scans, users
+from app.api.v1.endpoints import auth, comparisons, ingredients, products, scans, users
 from app.core.config import settings
 from app.core.database import SessionLocal, init_db
 from app.schemas.api import HealthResponse
@@ -85,6 +85,7 @@ def health():
 
 
 api_v1 = APIRouter(prefix="/api/v1")
+api_v1.include_router(auth.router)
 api_v1.include_router(scans.router)
 api_v1.include_router(products.router)
 api_v1.include_router(ingredients.router)

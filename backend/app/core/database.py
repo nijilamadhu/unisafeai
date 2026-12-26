@@ -35,7 +35,28 @@ def get_db() -> Generator[Session, None, None]:
         db.close()
 
 
+def _ensure_sqlite_migrations() -> None:
+    """Safely add new columns to existing local SQLite tables without data loss."""
+    if not settings.resolved_database_url.startswith("sqlite"):
+        return
+    with engine.begin() as conn:
+        cols = {
+            row[1]
+            for row in conn.exec_driver_sql("PRAGMA table_info(users)").fetchall()
+        }
+        if cols:
+            if "email_verified" not in cols:
+                conn.exec_driver_sql(
+                    "ALTER TABLE users ADD COLUMN email_verified BOOLEAN NOT NULL DEFAULT 0"
+                )
+            if "phone_verified" not in cols:
+                conn.exec_driver_sql(
+                    "ALTER TABLE users ADD COLUMN phone_verified BOOLEAN NOT NULL DEFAULT 0"
+                )
+
+
 def init_db() -> None:
     # Ensure ORM models are imported before creating tables
     from app.models import entities  # noqa: F401
     Base.metadata.create_all(bind=engine)
+    _ensure_sqlite_migrations()

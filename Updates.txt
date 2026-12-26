@@ -1,0 +1,12 @@
+#Login Page
+	Guest Login
+	Email/phone number
+	password
+	(OTP)
+#UI/UX Modification
+#Multi-lingual transilation
+#Warning Message of Harmful Ingedients while scaning
+#AI Chat Bot
+#On to chat after scanning product with the scanned data
+#Better Label API
+#AI API

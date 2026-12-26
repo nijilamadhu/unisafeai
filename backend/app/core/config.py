@@ -28,6 +28,22 @@ class Settings(BaseSettings):
     # Auth
     AUTH_MODE: str = "dev"  # "dev" | "supabase"
     DEV_DEFAULT_USER_ID: str = "00000000-0000-0000-0000-000000000001"
+    OTP_TTL_MINUTES: int = 10
+    OTP_MAX_ATTEMPTS: int = 5
+    OTP_RESEND_COOLDOWN_SECONDS: int = 30
+
+    # Optional SMTP email OTP delivery
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM_EMAIL: str = ""
+    SMTP_USE_TLS: bool = True
+
+    # Optional Twilio SMS OTP delivery
+    TWILIO_ACCOUNT_SID: str = ""
+    TWILIO_AUTH_TOKEN: str = ""
+    TWILIO_FROM_NUMBER: str = ""
 
     # AI Provider
     AI_PROVIDER: str = "local_fallback"  # "openai" | "local_fallback"

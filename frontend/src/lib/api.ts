@@ -1,9 +1,14 @@
 import { supabase } from "./supabase";
 import type {
+  AuthTokenResponse,
+  AuthUser,
   BarcodeLookupResult,
   ComparisonResponse,
   HealthResponse,
   IngredientDetail,
+  OTPPurpose,
+  OTPSendResponse,
+  OTPVerifyResponse,
   ProductDetail,
   Scan,
   ScanListItem,
@@ -15,11 +20,31 @@ const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").re
 
 async function getAuthHeaders(): Promise<Record<string, string>> {
   const headers: Record<string, string> = {};
+  if (typeof window !== "undefined") {
+    try {
+      const raw =
+        localStorage.getItem("label-reader-auth-session") ||
+        sessionStorage.getItem("label-reader-auth-session");
+      if (raw) {
+        const parsed = JSON.parse(raw) as { accessToken?: string; userId?: string };
+        if (parsed?.accessToken) {
+          headers["Authorization"] = `Bearer ${parsed.accessToken}`;
+          return headers;
+        }
+        if (parsed?.userId) {
+          headers["X-Dev-User-Id"] = parsed.userId;
+        }
+      }
+    } catch {
+      // ignore invalid storage payload
+    }
+  }
   if (supabase) {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
+      return headers;
     }
   }
   return headers;
@@ -57,6 +82,67 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export const api = {
   health: () => apiFetch<HealthResponse>("/health"),
+
+  register: (payload: {
+    email?: string;
+    phone?: string;
+    password: string;
+    display_name?: string;
+  }) =>
+    apiFetch<AuthTokenResponse>("/api/v1/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  login: (payload: { email?: string; phone?: string; password: string }) =>
+    apiFetch<AuthTokenResponse>("/api/v1/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  guestLogin: () =>
+    apiFetch<AuthTokenResponse>("/api/v1/auth/guest", {
+      method: "POST",
+    }),
+
+  getMe: () => apiFetch<AuthUser>("/api/v1/auth/me"),
+
+  linkContact: (payload: { email?: string; phone?: string; display_name?: string }) =>
+    apiFetch<AuthUser>("/api/v1/auth/me/contact", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  logout: () =>
+    apiFetch<void>("/api/v1/auth/logout", {
+      method: "POST",
+    }),
+
+  sendOtp: (payload: { email?: string; phone?: string; purpose: OTPPurpose }) =>
+    apiFetch<OTPSendResponse>("/api/v1/auth/otp/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  verifyOtp: (payload: {
+    email?: string;
+    phone?: string;
+    secondary_email?: string;
+    secondary_phone?: string;
+    code: string;
+    purpose: OTPPurpose;
+    display_name?: string;
+    password?: string;
+  }) =>
+    apiFetch<OTPVerifyResponse>("/api/v1/auth/otp/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
 
   createScan: (payload: { product_name_hint?: string; brand_hint?: string; language?: string }) =>
     apiFetch<Scan>("/api/v1/scans", {

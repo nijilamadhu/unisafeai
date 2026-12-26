@@ -284,3 +284,82 @@ class UserPreferenceUpdateRequest(BaseModel):
     language: Literal["en", "ml"] = "en"
     units: Literal["metric"] = "metric"
     show_advanced_details: bool = False
+
+
+# --- Authentication ---
+class AuthUserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    display_name: Optional[str] = None
+    email_verified: bool = False
+    phone_verified: bool = False
+    is_guest: bool = False
+    created_at: datetime
+
+
+class AuthTokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    expires_at: datetime
+    user: AuthUserOut
+
+
+class AuthRegisterRequest(BaseModel):
+    email: Optional[str] = Field(default=None, max_length=255)
+    phone: Optional[str] = Field(default=None, max_length=32)
+    password: str = Field(min_length=8, max_length=128)
+    display_name: Optional[str] = Field(default=None, max_length=120)
+
+
+class AuthLoginRequest(BaseModel):
+    email: Optional[str] = Field(default=None, max_length=255)
+    phone: Optional[str] = Field(default=None, max_length=32)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class AuthLinkContactRequest(BaseModel):
+    email: Optional[str] = Field(default=None, max_length=255)
+    phone: Optional[str] = Field(default=None, max_length=32)
+    display_name: Optional[str] = Field(default=None, max_length=120)
+
+
+class OTPSendRequest(BaseModel):
+    email: Optional[str] = Field(default=None, max_length=255)
+    phone: Optional[str] = Field(default=None, max_length=32)
+    purpose: Literal["login", "register", "verify_contact"] = "login"
+
+
+class OTPSendResponse(BaseModel):
+    otp_id: str
+    channel: Literal["email", "phone"]
+    destination_masked: str
+    purpose: Literal["login", "register", "verify_contact"]
+    expires_in_seconds: int
+    resend_after_seconds: int
+    delivery_mode: Literal["smtp", "twilio", "dev_preview"]
+    dev_preview_code: Optional[str] = None
+    message: str
+
+
+class OTPVerifyRequest(BaseModel):
+    email: Optional[str] = Field(default=None, max_length=255)
+    phone: Optional[str] = Field(default=None, max_length=32)
+    secondary_email: Optional[str] = Field(default=None, max_length=255)
+    secondary_phone: Optional[str] = Field(default=None, max_length=32)
+    code: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
+    purpose: Literal["login", "register", "verify_contact"] = "login"
+    display_name: Optional[str] = Field(default=None, max_length=120)
+    password: Optional[str] = Field(default=None, min_length=8, max_length=128)
+
+
+class OTPVerifyResponse(BaseModel):
+    verified: bool
+    channel: Literal["email", "phone"]
+    message: str
+    user: AuthUserOut
+    access_token: Optional[str] = None
+    token_type: str = "bearer"
+    expires_at: Optional[datetime] = None

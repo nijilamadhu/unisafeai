@@ -210,3 +210,45 @@ export interface UserPreferences {
   show_advanced_details: boolean;
   updated_at: string;
 }
+
+export interface AuthUser {
+  id: string;
+  email?: string | null;
+  phone?: string | null;
+  display_name?: string | null;
+  email_verified?: boolean;
+  phone_verified?: boolean;
+  is_guest: boolean;
+  created_at: string;
+}
+
+export interface AuthTokenResponse {
+  access_token: string;
+  token_type: string;
+  expires_at: string;
+  user: AuthUser;
+}
+
+export type OTPPurpose = "login" | "register" | "verify_contact";
+
+export interface OTPSendResponse {
+  otp_id: string;
+  channel: "email" | "phone";
+  destination_masked: string;
+  purpose: OTPPurpose;
+  expires_in_seconds: number;
+  resend_after_seconds: number;
+  delivery_mode: "smtp" | "twilio" | "dev_preview";
+  dev_preview_code?: string | null;
+  message: string;
+}
+
+export interface OTPVerifyResponse {
+  verified: boolean;
+  channel: "email" | "phone";
+  message: string;
+  user: AuthUser;
+  access_token?: string | null;
+  token_type: string;
+  expires_at?: string | null;
+}
