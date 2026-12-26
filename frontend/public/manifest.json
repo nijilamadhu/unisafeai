@@ -1,0 +1,10 @@
+{
+  "name": "AI Product Label Reader",
+  "short_name": "Label Reader",
+  "description": "Read packaged food labels, review OCR text, and inspect verified ingredient and nutrition facts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f7",
+  "theme_color": "#1b4332",
+  "icons": []
+}

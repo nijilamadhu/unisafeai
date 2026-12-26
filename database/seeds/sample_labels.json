@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Choco Crunch Digestive Biscuits",
+    "brand": "Demo Bakery",
+    "raw_text": "CHOCO CRUNCH DIGESTIVE BISCUITS\nWhole Grain Goodness | No Artificial Preservatives\nIngredients: Whole wheat flour (42%), Refined wheat flour, Sugar, Palm oil, Cocoa solids, Invert sugar syrup, Raising agents (INS 500(ii), INS 503(ii)), Emulsifier (E322), Iodised salt, Natural vanilla flavour, Mystery Botanica Extract.\nAllergen Information: Contains wheat (gluten) and soy. May contain traces of milk and peanuts.\nNutrition Facts (per 100g)\nServing size: 30 g\nEnergy: 482 kcal\nProtein: 7.5 g\nCarbohydrate: 64.0 g\nTotal Sugars: 21.0 g\nAdded Sugars: 18.0 g\nTotal Fat: 21.5 g\nSaturated Fat: 9.8 g\nTrans Fat: 0.0 g\nDietary Fibre: 4.5 g\nSodium: 340 mg\nBarcode: 8901234567890"
+  },
+  {
+    "name": "Sparkling Citrus Refresher",
+    "brand": "Demo Drinks",
+    "raw_text": "SPARKLING CITRUS REFRESHER\nZero Added Sugar | Low Calorie Beverage\nIngredients: Carbonated water, Citric acid (E330), Acidity regulator (INS 331), Sweeteners (INS 955, E950), Preservative (INS 211), Antioxidant (INS 300), Beta-carotene (E160a), Natural citrus flavouring.\nAllergens: None declared on package.\nNutrition Information per 100ml\nServing size: 250 ml\nEnergy: 2 kcal\nProtein: 0 g\nCarbohydrate: 0.4 g\nTotal Sugars: 0 g\nAdded Sugars: 0 g\nTotal Fat: 0 g\nSodium: 28 mg\nBarcode: 8909876543210"
+  },
+  {
+    "name": "Spicy Masala Instant Noodles",
+    "brand": "Demo Kitchen",
+    "raw_text": "SPICY MASALA INSTANT NOODLES\nSource of Protein | Ready in 2 Minutes\nIngredients: Refined wheat flour (Maida), Palm oil, Iodized salt, Thickener (INS 412), Acidity regulators (INS 500(i), INS 501(i)), Humectant (INS 451(i)), Maltodextrin, Yeast extract, Flavour enhancer (E635), Anti-caking agent (INS 551), Turmeric powder.\nContains wheat. May contain milk, soy and mustard.\nNutritional Information (per 100g)\nServing size: 70 g\nEnergy: 446 kcal\nProtein: 8.6 g\nCarbohydrate: 61.2 g\nTotal Sugars: 2.8 g\nTotal Fat: 18.4 g\nSaturated Fat: 8.6 g\nSodium: 1120 mg"
+  }
+]
