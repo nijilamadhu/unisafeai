@@ -357,7 +357,7 @@ function ScanPageContent() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-10 bg-emerald-500/10"
                     >
-                      <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_24px_5px_rgba(52,211,153,0.85)] animate-scan-beam" />
+                      <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_24px_5px_rgba(255,61,127,0.85)] animate-scan-beam" />
                     </div>
                   )}
                   {!submitting && (

@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Label Reader — Verified Food Label Intelligence",
+  title: "UniSafe — Verified Food Label Intelligence",
   description:
     "Read packaged food labels, review OCR text, match ingredients to verified sources, and understand nutrition facts in plain language.",
   manifest: "/manifest.json",

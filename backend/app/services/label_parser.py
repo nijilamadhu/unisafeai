@@ -56,7 +56,7 @@ _CLAIM_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("high_fiber", re.compile(r"\b(?:high\s+fib(?:re|er)|source\s+of\s+fib(?:re|er))\b", re.I)),
     ("whole_grain", re.compile(r"\bwhole\s+grain(?:\s+goodness)?\b", re.I)),
     ("low_fat", re.compile(r"\blow[\s\-]?fat\b", re.I)),
-    ("fat_free", re.compile(r"\bfat[\s\-]?free\b", re.I)),
+    ("fat_free", re.compile(r"(?<!trans )(?<!trans-)\bfat[\s\-]?free\b", re.I)),
     ("natural", re.compile(r"\b100%\s*natural|all[\s\-]?natural\b", re.I)),
 ]
 
@@ -76,7 +76,7 @@ def split_ingredients_preserving_parens(raw: str) -> list[str]:
     items: list[str] = []
     buf: list[str] = []
     depth = 0
-    for ch in raw:
+    for ch in raw.replace("[", "(").replace("]", ")"):
         if ch in "([":
             depth += 1
             buf.append(ch)
@@ -188,6 +188,9 @@ def _extract_allergen_text(lines: list[str]) -> str | None:
         stripped = line.strip()
         if allergen_re.match(stripped):
             matches.append(stripped)
+    for line in lines:
+        for m in re.finditer(r"[.;]\s*((?:contains|may contain|allergen)\b[^.]*)", line, re.I):
+            matches.append(m.group(1).strip())
     return " | ".join(matches) if matches else None
 
 
@@ -216,7 +219,8 @@ def _extract_nutrition_entries(lines: list[str], default_basis: str) -> list[Par
     entries: list[ParsedNutritionEntry] = []
     seen_nutrients: set[str] = set()
     # Order longer specific patterns (e.g. Saturated Fat, Added Sugars) before generic ones (Fat, Sugars)
-    ordered_patterns = sorted(_NUTRIENT_PATTERNS, key=lambda x: len(x[1]), reverse=True)
+    specific = ("Saturated Fat", "Trans Fat", "Added Sugars")
+    ordered_patterns = sorted(_NUTRIENT_PATTERNS, key=lambda x: x[0] not in specific)
     value_re = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kcal|kj|g|gm|mg|mcg|µg)\b", re.I)
 
     for line in lines:
@@ -227,7 +231,12 @@ def _extract_nutrition_entries(lines: list[str], default_basis: str) -> list[Par
         for name, pattern in ordered_patterns:
             m = re.search(pattern, line, re.I)
             if m:
-                val_match = value_re.search(line[m.end() :])
+                rest = line[m.end() :]
+                val_match = value_re.search(rest)
+                # Table layout: "Total Fat (g) 20 4" keeps the unit in the label
+                table = re.match(r"\s*\(\s*(kcal|kj|g|gm|mg|mcg)\s*\)\D{0,6}?(\d+(?:[.,]\d+)?)", rest, re.I)
+                if table or (name == "Energy" and (table := re.match(r"\s*\((kcal|kj)\)\s*(\d+)", rest, re.I))):
+                    val_match = re.match(r"(\S+) (\S+)", f"{table[2]} {table[1]}")
                 if val_match:
                     matched_nutrient = name
                     amount = float(val_match.group(1).replace(",", "."))

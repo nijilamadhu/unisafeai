@@ -5,16 +5,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f5f7f5;
+    background-color: #f8f6ff;
   }
 
   html.dark {
-    background-color: #07100c;
+    background-color: #0d0720;
     color-scheme: dark;
   }
 
   body {
-    background-color: #f5f7f5;
+    background-color: #f8f6ff;
     background-image:
       radial-gradient(at 0% 0%, rgba(209, 239, 224, 0.65) 0px, transparent 52%),
       radial-gradient(at 100% 10%, rgba(226, 239, 232, 0.72) 0px, transparent 48%),
@@ -27,12 +27,12 @@
   }
 
   html.dark body {
-    background-color: #07100c;
+    background-color: #0d0720;
     background-image:
       radial-gradient(at 0% 0%, rgba(29, 77, 57, 0.38) 0px, transparent 50%),
-      radial-gradient(at 95% 5%, rgba(16, 185, 129, 0.14) 0px, transparent 45%),
+      radial-gradient(at 95% 5%, rgba(255, 61, 127, 0.14) 0px, transparent 45%),
       radial-gradient(at 50% 100%, rgba(15, 41, 30, 0.45) 0px, transparent 55%);
-    color: #e4ede7;
+    color: #ebe4ff;
   }
 
   *:focus-visible {
@@ -41,7 +41,7 @@
   }
 
   html.dark *:focus-visible {
-    outline-color: #34d399;
+    outline-color: #ff3d7f;
   }
 }
 
@@ -91,13 +91,13 @@
   }
 
   .skeleton {
-    background: linear-gradient(90deg, #e8edea 25%, #f4f7f5 50%, #e8edea 75%);
+    background: linear-gradient(90deg, #ebe4ff 25%, #f8f6ff 50%, #ebe4ff 75%);
     background-size: 200% 100%;
     @apply animate-shimmer rounded-lg;
   }
 
   html.dark .skeleton {
-    background: linear-gradient(90deg, #10211a 25%, #173026 50%, #10211a 75%);
+    background: linear-gradient(90deg, #1b1040 25%, #173026 50%, #1b1040 75%);
     background-size: 200% 100%;
   }
 
@@ -114,16 +114,16 @@
   }
 
   html.dark .bg-dot-pattern {
-    background-image: radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 61, 127, 0.14) 1px, transparent 1px);
   }
 }
 
 /* Smooth Dark Botanical overrides for standard slate/white utility surfaces */
 html.dark .text-slate-900 {
-  color: #f0f6f2;
+  color: #f6f3ff;
 }
 html.dark .text-slate-800 {
-  color: #dbe8e0;
+  color: #e2dcf7;
 }
 html.dark .text-slate-700 {
   color: #c2d4c9;
@@ -141,10 +141,10 @@ html.dark .text-forest-900 {
   color: #a7f3d0;
 }
 html.dark .text-forest-800 {
-  color: #6ee7b7;
+  color: #ffc928;
 }
 html.dark .text-forest-700 {
-  color: #34d399;
+  color: #ff3d7f;
 }
 html.dark .bg-white {
   background-color: #0c1813;
@@ -201,7 +201,7 @@ html.dark .divide-surface-border > :not([hidden]) ~ :not([hidden]) {
 }
 html.dark .border-forest-200,
 html.dark .border-forest-200\/70 {
-  border-color: rgba(52, 211, 153, 0.28);
+  border-color: rgba(255, 61, 127, 0.28);
 }
 html.dark .border-sage-300 {
   border-color: rgba(65, 110, 90, 0.65);
@@ -210,17 +210,17 @@ html.dark .bg-emerald-50,
 html.dark .bg-emerald-50\/50,
 html.dark .bg-emerald-50\/60,
 html.dark .bg-emerald-50\/25 {
-  background-color: rgba(16, 185, 129, 0.14);
+  background-color: rgba(255, 61, 127, 0.14);
 }
 html.dark .border-emerald-200,
 html.dark .border-emerald-200\/70,
 html.dark .border-emerald-200\/80 {
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: rgba(255, 61, 127, 0.3);
 }
 html.dark .text-emerald-950,
 html.dark .text-emerald-900,
 html.dark .text-emerald-800 {
-  color: #6ee7b7;
+  color: #ffc928;
 }
 html.dark .bg-amber-50,
 html.dark .bg-amber-50\/50,
@@ -271,6 +271,33 @@ html.dark .bg-gradient-to-br .bg-white.text-forest-950 {
   color: #0b2219;
 }
 
+/* Hide default Google Translate floating top banner & tooltip chrome */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -302,3 +329,11 @@ html.dark .bg-gradient-to-br .bg-white.text-forest-950 {
     background: #ffffff !important;
   }
 }
+
+/* Vibrant theme: coral primary action, violet focus */
+@layer utilities {
+  .btn-primary { background-image: linear-gradient(#e11d5f, #c3124d); }
+  .btn-primary:hover { background-image: linear-gradient(#c3124d, #a50e40); }
+}
+:focus-visible { outline: 3px solid #7047f5; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

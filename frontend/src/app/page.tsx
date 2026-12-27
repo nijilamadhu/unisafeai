@@ -44,6 +44,7 @@ export default function LandingPage() {
               Verified Packaged Food Intelligence
             </span>
 
+            <img src="/logo.png" alt="UniSafe: check the label before you choose" width={224} height={224} className="mb-4 h-56 w-56 rounded-3xl bg-white p-2" />
             <h1 className="mt-5 text-3xl font-extrabold leading-[1.09] tracking-tight sm:text-5xl lg:text-[3.4rem]">
               Decode food labels with{" "}
               <span className="bg-gradient-to-r from-emerald-200 via-teal-100 to-emerald-300 bg-clip-text text-transparent">

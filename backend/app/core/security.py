@@ -134,7 +134,7 @@ async def get_current_user(
             detail="Invalid authorization token.",
         )
 
-    if settings.AUTH_MODE == "dev":
+    if settings.AUTH_MODE == "dev" and settings.ENVIRONMENT == "development":
         candidate = (x_dev_user_id or settings.DEV_DEFAULT_USER_ID).strip()
         try:
             normalized_id = str(uuid.UUID(candidate))

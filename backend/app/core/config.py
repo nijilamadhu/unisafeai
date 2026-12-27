@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     SUPABASE_STORAGE_BUCKET: str = "label-images"
 
     # Auth
-    AUTH_MODE: str = "dev"  # "dev" | "supabase"
+    AUTH_MODE: str = "session"  # "session" | "dev" (local only) | "supabase"
     DEV_DEFAULT_USER_ID: str = "00000000-0000-0000-0000-000000000001"
     OTP_TTL_MINUTES: int = 10
     OTP_MAX_ATTEMPTS: int = 5

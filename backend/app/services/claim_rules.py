@@ -131,6 +131,8 @@ _ADDED_SUGAR_CANONICAL = {
     "Glucose syrup",
     "Dextrose",
     "Honey",
+    "Jaggery",
+    "Date syrup",
 }
 
 

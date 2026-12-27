@@ -42,12 +42,10 @@ export function AuthShowcasePanel({
       {/* Top brand & copy */}
       <div className="relative z-10">
         <div className="flex items-center gap-3">
-          <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-emerald-400/25 to-white/10 shadow-glow-emerald backdrop-blur-md">
-            <ShieldCheck className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-          </span>
+          <img src="/logo-mark.png" alt="" width={72} height={72} className="h-[72px] w-[72px] rounded-2xl bg-white object-contain p-1" />
           <div className="leading-tight">
             <span className="block text-sm font-extrabold tracking-tight text-white">
-              Label Reader
+              UniSafe
             </span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300/90">
               Verified Food AI

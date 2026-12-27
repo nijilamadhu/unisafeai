@@ -180,6 +180,11 @@ async def run_scan_analysis(db: Session, scan: Scan) -> ScanReportResponse:
                     )
                 )
 
+        # Sweeteners count as added sugar even when not in the knowledge base
+        for name in ("Jaggery", "Date syrup"):
+            if name.lower() in (parsed.ingredients_raw or "").lower():
+                matched_canonical_names.add(name)
+
         # Save & calculate nutrition facts
         nutrition_report_items: list[ReportNutritionItem] = []
         nutrition_lookup: dict[str, dict[str, Any]] = {}

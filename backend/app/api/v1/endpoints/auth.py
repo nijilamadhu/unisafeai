@@ -432,6 +432,10 @@ def verify_otp(
         db.add(user)
         db.flush()
     else:
+        # Nobody has proved ownership of this account before: drop the old password and sessions
+        if not (user.email_verified or user.phone_verified):
+            user.password_hash = hash_password(payload.password) if payload.password else None
+            db.query(AuthSession).filter(AuthSession.user_id == user.id).delete()
         if channel == "email":
             user.email_verified = True
         else:
@@ -463,16 +467,9 @@ def guest_login(
 ):
     _check_auth_rate_limit(request)
 
-    guest_id = settings.DEV_DEFAULT_USER_ID
-    user = db.query(User).filter(User.id == guest_id).first()
-    if not user:
-        user = User(
-            id=guest_id,
-            display_name="Guest",
-            is_guest=True,
-        )
-        db.add(user)
-        db.flush()
+    user = User(display_name="Guest", is_guest=True)
+    db.add(user)
+    db.flush()
     return _issue_session(db, user)
 
 

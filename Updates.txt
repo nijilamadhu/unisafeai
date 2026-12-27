@@ -5,6 +5,9 @@
 	(OTP)
 #UI/UX Modification
 #Multi-lingual transilation
+#Product Summary
+#Product Rating
+
 #Warning Message of Harmful Ingedients while scaning
 #AI Chat Bot
 #On to chat after scanning product with the scanned data

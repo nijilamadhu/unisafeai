@@ -19,6 +19,7 @@ import {
   CoverageStackedBar,
   RadialGauge,
 } from "@/components/analysis/ReportCharts";
+import { findAllergens, loadAllergies } from "@/lib/allergy";
 import { ConfidenceBar } from "@/components/ui/ConfidenceBar";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { formatDate } from "@/lib/utils";
@@ -370,6 +371,10 @@ export function AnalysisReportView({
                 label if you have food allergies.
               </p>
             )}
+            {(() => {
+              const hits = findAllergens(`${report.corrected_text || report.original_ocr_text} ${report.allergen_text}`, loadAllergies());
+              return hits.length > 0 && <p role="alert" className="mt-2 rounded-lg bg-rose-600 p-2 text-sm font-bold text-white">Matches your allergies: {hits.join(", ")}</p>;
+            })()}
             {report.allergen_warning && (
               <p className="mt-2 text-xs text-slate-600">{report.allergen_warning}</p>
             )}
